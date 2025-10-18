@@ -31,34 +31,9 @@ html {
     --label: 600 1rem/1.25 var(--font-family);
     --paragraph: 500 1rem/1.25 var(--font-family);
     --link: 500 0.875rem/1.14 var(--font-family);
+    --logo: 700 2rem/2 var(--font-logo);
 }
 
 body {
     background-color: var(--background-primary)
-}
-
-
-
-
-@media (width <=30em) {
-    :root {
-        --text-lg: bold 1.5rem/125% var(--font-family);
-    }
-
-    #logo {
-        justify-self: start;
-    }
-
-    .container {
-        max-width: 29.5rem;
-        padding-inline: 1rem;
-
-
-    }
-
-    .bg-surface-color {
-        background-color: var(--surface-color);
-        width: auto;
-        height: auto;
-    }
 }

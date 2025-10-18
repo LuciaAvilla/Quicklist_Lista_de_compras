@@ -1,0 +1,21 @@
+#logo {
+    align-items: center;
+    display: flex;
+    gap: 0.4375rem;
+    justify-content: center;
+    margin-top: 1.256rem;
+
+    & .logoName {
+        font: var(--logo);
+        color: var(--content-secondary);
+    }
+}
+
+@media (width <=30em) {
+
+    #logo {
+        display: none;
+    }
+
+
+}
