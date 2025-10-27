@@ -27,11 +27,12 @@ html {
     --font-family: "Inter", sans-serif;
     --font-logo: "Sora", sans-serif;
     /* o 1.333 é line-height unitless, se ajusta junto do font-size automaticamente*/
-    --title: 700 1.5rem/1.333 var(--font-family);
-    --label: 600 1rem/1.25 var(--font-family);
-    --paragraph: 500 1rem/1.25 var(--font-family);
-    --link: 500 0.875rem/1.14 var(--font-family);
-    --logo: 700 2rem/2 var(--font-logo);
+    --title: 700 2.4rem/3.2rem var(--font-family);
+    --label: 600 1.6rem/2rem var(--font-family);
+    --paragraph: 500 1.6rem/2rem var(--font-family);
+    --link: 500 1.4rem/1.6rem var(--font-family);
+    --input: 400 1.6rem/140% var(--font-family);
+    --logo: 700 2.7rem/4rem var(--font-logo);
 }
 
 body {
