@@ -201,52 +201,53 @@
 
 
     }
+}
 
-    @media (width <=30em) {
+@media (width <=30em) {
 
-        #logo {
-            display: none;
+    #logo {
+        display: none;
+    }
+
+    #groceryList {
+        width: 100%;
+        max-width: none;
+        padding: 0 2rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 3rem;
+
+        #buttonBack {
+            padding-bottom: 1.6rem;
         }
 
-        #groceryList {
+        & h2 {
+            padding-bottom: 4.4rem;
+        }
+
+        #addItemForm {
+            flex-direction: column;
             width: 100%;
-            max-width: none;
-            padding: 0 2rem;
-            margin-left: auto;
-            margin-right: auto;
-            padding-top: 3rem;
+            gap: 1.6rem;
 
-            #buttonBack {
-                padding-bottom: 1.6rem;
+            & button {
+                padding: 1rem 1.8rem;
             }
+        }
 
-            & h2 {
-                padding-bottom: 4.4rem;
-            }
+        #itemList {
+            gap: 1.2rem;
+            margin-top: 4rem;
 
-            #addItemForm {
-                flex-direction: column;
-                width: 100%;
-                gap: 1.6rem;
+        }
 
-                & button {
-                    padding: 1rem 1.8rem;
-                }
-            }
+        .alert {
+            display: none;
+            margin-bottom: 2.1rem;
 
-            #itemList {
-                gap: 1.2rem;
-                margin-top: 4rem;
-
-            }
-
-            .alert {
-                display: none;
-                margin-bottom: 2.1rem;
-
-                .close {
-                    margin-left: 1rem;
-                }
+            .close {
+                margin-left: 1rem;
             }
         }
     }
+}
