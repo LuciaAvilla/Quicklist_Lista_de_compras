@@ -1,7 +1,10 @@
-// 1. Capturar os elementos do DOM
+//  Captura os elementos do DOM
 const form = document.getElementById('addItemForm');
 const itemInput = document.getElementById('itemInput');
 const itemList = document.getElementById('itemList');
+const closeAlert = document.getElementsByClassName('alert');
+
+
 
 // função que retorna a string do HTML do SVG para reutilização.
 function getDeleteSvgHtml() {
@@ -18,12 +21,15 @@ function getDeleteSvgHtml() {
         </svg>
     `;
 }
-// Função para configurar o botão de deletar
-function setupDeleteButton(button) {
-    button.addEventListener('click', function () {
-        button.closest('.item').remove();
-    });
-}
+
+// Detecta cliques em qualquer botão de delete dentro da lista
+itemList.addEventListener('click', (event) => {
+    const botaoClicado = event.target.closest('.deleteBtn');
+    if (botaoClicado) {
+        const item = botaoClicado.closest('.item');
+        if (item) item.remove();
+    }
+});
 
 
 // Função principal que adiciona o item
@@ -34,7 +40,7 @@ form.addEventListener("submit", (event) => {
 
     if (texto === "") {
         alert("Por favor, adicione um item antes de enviar! 🛒")
-        return // 3. Pára se estiver vazio
+        return // 3. Para se estiver vazio
     }
 
     // Gera um ID único para o novo checkbox/label
@@ -56,10 +62,7 @@ form.addEventListener("submit", (event) => {
     // Adiciona o novo item à lista (no topo)
     itemList.prepend(newItem); // Usando prepend para colocar no início
 
-    // e. Adiciona a funcionalidade de deletar
-    setupDeleteButton(newItem.querySelector('.deleteBtn'));
-
-    // f. Limpa o input
-    input.value = '';
-    input.focus();
+    // Limpa o input
+    itemInput.value = '';
+    itemInput.focus();
 });
