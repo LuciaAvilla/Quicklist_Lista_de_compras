@@ -2,7 +2,8 @@
 const form = document.getElementById('addItemForm');
 const itemInput = document.getElementById('itemInput');
 const itemList = document.getElementById('itemList');
-const closeAlert = document.getElementsByClassName('alert');
+const alertBox = document.querySelector('.alert');
+
 
 
 
@@ -27,8 +28,31 @@ itemList.addEventListener('click', (event) => {
     const botaoClicado = event.target.closest('.deleteBtn');
     if (botaoClicado) {
         const item = botaoClicado.closest('.item');
-        if (item) item.remove();
+        if (item) {
+            item.remove();
+            mostrarMensagem(); // <- exibe o alerta
+        }
     }
+});
+
+function mostrarMensagem() {
+    alertBox.classList.add('show');
+    // ⏳ depois de 3 segundos (3000 milissegundos), remove a classe 'show'
+    setTimeout(() => {
+        alertBox.classList.remove('show');
+    }, 3000);
+}
+
+
+const closeBtn = document.querySelector('.closeBtn');
+const closeIcon = document.querySelector('.close');
+
+closeBtn.addEventListener('click', () => {
+    alertBox.classList.remove('show');
+});
+
+closeIcon.addEventListener('click', () => {
+    alertBox.classList.remove('show');
 });
 
 
